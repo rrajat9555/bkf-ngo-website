@@ -1,0 +1,30 @@
+Bharte Kadam Foundation consolidated update
+
+Implemented 16 requested changes:
+1. Sticky trust runner and header.
+2. New supplied logo and Social Welfare Foundation branding.
+3. Simplified header navigation.
+4. Mobile Verify Your Certificate link.
+5. Compact hero, 4-image slider, enhanced trust badges and buttons.
+6. 3D impact statistics.
+7. Animated focus cards.
+8. Program carousel and rewritten content.
+9. Major collaborations carousel.
+10. Campaign carousel in active-site card style, sliding left-to-right with centred Donate buttons.
+11. The Heart of Bharte Kadam Foundation member carousel.
+12. Removed redundant Volunteer Services and static review cards from homepage.
+13. Live Google Reviews section with Read All Reviews.
+14. Compact Instagram widget section.
+15. Gallery carousel and Explore Full Gallery CTA.
+16. Updated footer logo, social icons, links and layout.
+
+Also added CSR Initiatives and CSR Partnerships pages and updated sitemap.
+
+
+POST-IMPLEMENTATION FIXES — 16 June 2026
+- Header changed from sticky to fixed with responsive page offset.
+- Homepage custom carousel intervals reduced to 2.1–2.4 seconds.
+- Removed orange/white logo circles in header and footer.
+- Social icons constrained and centered inside their boxes.
+- WhatsApp icon wrapped and contained inside the Chat with Us button.
+- Added best-effort acceleration for Trustindex Instagram controls when available outside an iframe.

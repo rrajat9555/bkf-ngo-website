@@ -1,0 +1,1410 @@
+<div id="bkf">
+<style>
+/* ─── RESET & TOKENS ─── */
+#bkf,#bkf *{box-sizing:border-box;margin:0;padding:0}
+#bkf{
+  --p:#FF6B00;--pd:#C94E00;--pl:#FF9A4D;
+  --g:#10A96E;--gd:#0B7A4F;
+  --ink:#12100E;--mute:#6B6352;
+  --card:#FFFDF9;--bg:#FFF8F0;
+  --gold:#E8A800;--ruby:#D42B6A;
+  --border:rgba(255,107,0,.18);
+  --sh:0 2px 4px rgba(255,107,0,.08),0 8px 24px rgba(255,107,0,.10),0 24px 56px rgba(18,16,14,.07);
+  --sh3d:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(200,78,0,.2) inset,var(--sh);
+  --r:20px;
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  overflow-x:hidden;
+  position:relative;
+  min-height:100vh;
+  padding-bottom:100px;
+}
+
+/* ─── 3D ATMOSPHERE ─── */
+#bkf::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 40% at 15% 0%,rgba(255,154,77,.18),transparent),
+    radial-gradient(ellipse 60% 35% at 85% 5%,rgba(212,43,106,.10),transparent),
+    radial-gradient(ellipse 80% 50% at 50% 100%,rgba(16,169,110,.08),transparent);
+}
+
+/* GRID TEXTURE */
+#bkf::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,107,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,0,.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,transparent 60%);
+}
+
+#bkf .bkf-wrap{position:relative;z-index:1;width:min(1200px,calc(100% - 32px));margin:0 auto}
+
+/* ─── TICKER ─── */
+#bkf .ticker{background:linear-gradient(90deg,var(--pd),var(--p),var(--gold),var(--p),var(--pd));background-size:300% 100%;animation:gradShift 8s linear infinite;padding:10px 0;overflow:hidden;box-shadow:0 4px 16px rgba(255,107,0,.3)}
+@keyframes gradShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+#bkf .ticker-t{display:flex;width:max-content;animation:tickr 30s linear infinite;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#fff;text-transform:uppercase}
+#bkf .ticker-t span{padding:0 28px;border-right:1px solid rgba(255,255,255,.3)}
+@keyframes tickr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── HERO ─── */
+#bkf .hero{
+  margin:28px auto;
+  border-radius:32px;
+  overflow:hidden;
+  position:relative;
+  min-height:520px;
+  display:grid;
+  align-content:center;
+  text-align:center;
+  padding:clamp(56px,8vw,96px) 24px;
+  background:
+    linear-gradient(145deg,rgba(12,10,8,.82),rgba(201,78,0,.65)),
+    url('bkf-donation-products/smiles-package.jpg') center/cover;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.12) inset,
+    0 -4px 0 rgba(0,0,0,.2) inset,
+    0 40px 100px rgba(201,78,0,.35),
+    0 20px 40px rgba(0,0,0,.3);
+  transform-style:preserve-3d;
+}
+
+/* 3D HERO INNER SHINE */
+#bkf .hero::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(170deg,rgba(255,255,255,.14) 0%,transparent 45%);
+  pointer-events:none;border-radius:inherit;
+}
+/* BOTTOM LEDGE */
+#bkf .hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,transparent,rgba(255,154,77,.6),transparent);
+}
+
+#bkf .hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:999px;
+  backdrop-filter:blur(16px);
+  color:rgba(255,255,255,.92);
+  font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:24px;
+  box-shadow:0 2px 0 rgba(255,255,255,.1) inset,0 8px 20px rgba(0,0,0,.2);
+}
+
+#bkf .hero h1{
+  font-size:clamp(32px,6vw,68px);font-weight:900;line-height:.96;letter-spacing:-.05em;
+  color:#fff;margin:0 auto 20px;max-width:900px;
+  text-shadow:0 4px 24px rgba(0,0,0,.4),0 16px 48px rgba(0,0,0,.2);
+}
+#bkf .hero h1 span{
+  background:linear-gradient(135deg,#FFD86E,#FF9A4D);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+#bkf .hero p{
+  font-size:clamp(15px,2vw,19px);color:rgba(255,255,255,.85);
+  max-width:760px;margin:0 auto 36px;line-height:1.7;font-weight:500;
+}
+
+#bkf .hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+
+/* ─── 3D BUTTON SYSTEM ─── */
+#bkf .btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 26px;font-size:15px;font-weight:800;border:none;border-radius:14px;
+  cursor:pointer;text-decoration:none!important;transition:all .18s ease;
+  position:relative;white-space:nowrap;min-height:50px;
+  letter-spacing:-.01em;
+}
+#bkf .btn-primary{
+  background:linear-gradient(180deg,#FF8A35,#E05000);
+  color:#fff;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.25) inset,
+    0 -1px 0 rgba(0,0,0,.15) inset,
+    0 0 0 1px rgba(255,107,0,.5),
+    0 6px 0 #9A3500,
+    0 8px 20px rgba(224,80,0,.4),
+    0 16px 40px rgba(224,80,0,.2);
+  transform:translateY(0);
+}
+#bkf .btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.25) inset,
+    0 -1px 0 rgba(0,0,0,.15) inset,
+    0 0 0 1px rgba(255,107,0,.5),
+    0 8px 0 #9A3500,
+    0 12px 28px rgba(224,80,0,.45),
+    0 20px 50px rgba(224,80,0,.25);
+}
+#bkf .btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 2px 0 #9A3500,0 4px 12px rgba(224,80,0,.3)}
+
+#bkf .btn-ghost{
+  background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.35);
+  color:#fff;backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 6px 20px rgba(0,0,0,.2);
+}
+#bkf .btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+
+#bkf .btn-green{
+  background:linear-gradient(180deg,#12C47F,#0A8556);
+  color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 6px 0 #055E3A,0 8px 20px rgba(10,133,86,.4),0 16px 40px rgba(10,133,86,.15);
+}
+#bkf .btn-green:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 0 #055E3A,0 12px 30px rgba(10,133,86,.45)}
+#bkf .btn-green:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 2px 0 #055E3A,0 4px 14px rgba(10,133,86,.3)}
+
+#bkf .btn-sm{padding:10px 18px;font-size:13px;min-height:40px;border-radius:10px}
+#bkf .btn-block{width:100%}
+#bkf .btn-outline-p{background:#fff;color:var(--pd);border:2px solid var(--p);box-shadow:0 4px 0 rgba(255,107,0,.2),0 8px 20px rgba(255,107,0,.1);border-radius:14px;padding:13px 26px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .18s}
+#bkf .btn-outline-p:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(255,107,0,.25),0 12px 28px rgba(255,107,0,.15)}
+
+/* ─── TRUST PILLS ─── */
+#bkf .trust-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  margin:20px auto;
+}
+#bkf .trust-pill{
+  background:linear-gradient(160deg,#FFFFFF,#FFF8F0);
+  border:1px solid rgba(255,107,0,.15);
+  border-radius:18px;padding:16px 18px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 -2px 0 rgba(200,78,0,.08) inset,
+    0 4px 12px rgba(18,16,14,.06),
+    0 12px 32px rgba(255,107,0,.06);
+  transition:transform .2s,box-shadow .2s;
+}
+#bkf .trust-pill:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(200,78,0,.12) inset,0 8px 24px rgba(18,16,14,.1),0 20px 48px rgba(255,107,0,.1)}
+#bkf .tp-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;font-size:20px;flex-shrink:0;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 10px rgba(0,0,0,.1);
+}
+#bkf .tp-icon-g{background:linear-gradient(135deg,#D4FAE8,#A7F3D0)}
+#bkf .tp-icon-b{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+#bkf .tp-icon-p{background:linear-gradient(135deg,#FCE7F3,#FBCFE8)}
+#bkf .tp-icon-y{background:linear-gradient(135deg,#FEF9C3,#FDE68A)}
+#bkf .tp-label strong{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.2}
+#bkf .tp-label small{font-size:11.5px;color:var(--mute);font-weight:600;margin-top:2px;display:block}
+
+/* ─── SECTION SHELL ─── */
+#bkf .sec{padding:56px 0}
+#bkf .sec-head{text-align:center;margin-bottom:40px}
+#bkf .sec-eye{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--p);margin-bottom:12px;
+}
+#bkf .sec-eye::before,#bkf .sec-eye::after{content:'';width:20px;height:2px;background:var(--p);border-radius:2px}
+#bkf .sec-h2{font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-.04em;color:var(--ink);margin-bottom:12px;line-height:1.05}
+#bkf .sec-sub{font-size:16px;color:var(--mute);max-width:640px;margin:0 auto;line-height:1.75}
+
+/* ─── 3D HOW-IT-WORKS ─── */
+#bkf .hiw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#bkf .hiw-card{
+  background:linear-gradient(160deg,#FFFFFF,#FFF8F0);
+  border:1px solid rgba(255,107,0,.12);
+  border-radius:24px;padding:32px 28px;
+  position:relative;overflow:hidden;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 -3px 0 rgba(200,78,0,.12) inset,
+    0 6px 16px rgba(18,16,14,.06),
+    0 20px 50px rgba(255,107,0,.06);
+  transition:transform .25s,box-shadow .25s;
+}
+#bkf .hiw-card:hover{
+  transform:translateY(-6px) rotateX(1deg);
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -3px 0 rgba(200,78,0,.15) inset,0 14px 36px rgba(18,16,14,.1),0 32px 72px rgba(255,107,0,.1);
+}
+#bkf .hiw-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--p),var(--gold));border-radius:24px 24px 0 0;
+}
+#bkf .hiw-num{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--p),var(--gold));
+  color:#fff;font-size:22px;font-weight:900;
+  display:grid;place-items:center;margin-bottom:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 0 var(--pd),0 8px 20px rgba(255,107,0,.35);
+}
+#bkf .hiw-title{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:10px;letter-spacing:-.02em}
+#bkf .hiw-desc{font-size:14px;line-height:1.75;color:var(--mute)}
+
+/* ─── TABS ─── */
+#bkf .tabs-wrap{
+  position:sticky;top:8px;z-index:20;
+  padding:8px;margin:0 auto 28px;
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(255,107,0,.14);
+  border-radius:999px;
+  backdrop-filter:blur(20px);
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 -1px 0 rgba(200,78,0,.08) inset,0 8px 32px rgba(18,16,14,.12),0 20px 56px rgba(255,107,0,.08);
+  display:flex;justify-content:center;flex-wrap:wrap;gap:6px;
+}
+#bkf .tab{
+  border:none;background:transparent;color:var(--mute);
+  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+#bkf .tab:hover{background:rgba(255,107,0,.08);color:var(--pd)}
+#bkf .tab.active{
+  background:linear-gradient(135deg,var(--p),var(--gold));color:#fff;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 0 var(--pd),0 6px 18px rgba(255,107,0,.35);
+  transform:translateY(-1px);
+}
+
+/* ─── PRODUCT GRID ─── */
+#bkf .prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;align-items:start}
+
+/* ─── 3D PRODUCT CARD ─── */
+#bkf .pcard{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  position:relative;
+  border:1.5px solid transparent;
+  background-clip:padding-box;
+  transition:transform .25s,box-shadow .25s;
+  box-shadow:
+    0 2px 0 rgba(255,255,255,.9) inset,
+    0 -3px 0 rgba(0,0,0,.06) inset,
+    0 4px 12px rgba(18,16,14,.06),
+    0 16px 40px rgba(18,16,14,.06);
+  --accent:#FF6B00;
+}
+#bkf .pcard::before{
+  content:'';position:absolute;inset:-1.5px;border-radius:18px;z-index:-1;pointer-events:none;
+  background:linear-gradient(145deg,var(--accent),rgba(255,209,102,.6));
+}
+#bkf .pcard:hover{
+  transform:translateY(-8px) scale(1.01);
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 -3px 0 rgba(0,0,0,.1) inset,0 12px 30px rgba(18,16,14,.12),0 32px 72px rgba(18,16,14,.1);
+}
+#bkf .pcard-pkg{--accent:#FF4D8D}
+#bkf .pcard-food{--accent:#FF6B00}
+#bkf .pcard-snacks{--accent:#7C3AED}
+#bkf .pcard-fruits{--accent:#22C55E}
+#bkf .pcard-gifts{--accent:#06B6D4}
+#bkf .pcard-grocery{--accent:#15803D}
+#bkf .pcard-addon{--accent:#EAB308}
+
+/* Card image */
+#bkf .pcard-img{
+  height:145px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 15%,#fff),#FFF8F0);
+}
+#bkf .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+#bkf .pcard:hover .pcard-img img{transform:scale(1.08)}
+#bkf .pcard-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(18,16,14,.5))}
+
+#bkf .pcard-cat{
+  position:absolute;top:10px;left:10px;z-index:2;
+  padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.92);color:var(--accent);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  backdrop-filter:blur(8px);
+}
+#bkf .pcard-smile{
+  position:absolute;bottom:10px;right:10px;z-index:2;
+  padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;
+  background:rgba(255,255,255,.9);color:var(--accent);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:4px;
+}
+
+/* Card body */
+#bkf .pcard-body{padding:14px;display:flex;flex-direction:column;flex:1}
+#bkf .pcard-name{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:5px;letter-spacing:-.02em;line-height:1.22}
+#bkf .pcard-desc{font-size:12.5px;line-height:1.45;color:var(--mute);margin-bottom:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:36px}
+#bkf .pcard-price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+#bkf .pcard-price{font-size:22px;font-weight:900;color:var(--accent);letter-spacing:-.04em;line-height:1}
+#bkf .pcard-unit{font-size:11.5px;font-weight:700;color:var(--mute)}
+
+/* Compact quantity + cart action row */
+#bkf .pcard-actions{
+  display:flex;align-items:stretch;gap:8px;margin-top:10px;
+}
+#bkf .qty-row{
+  display:flex;align-items:center;gap:5px;
+  margin:0;padding:4px 5px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 7%,#fff),#FFFAF0);
+  border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);
+}
+#bkf .qty-label{font-size:11px;font-weight:800;color:var(--ink);padding-left:2px}
+#bkf .qty-ctrl{
+  display:inline-flex;height:32px;border-radius:8px;overflow:hidden;
+  border:1px solid rgba(255,107,0,.2);background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.05);
+}
+#bkf .qty-ctrl button{
+  width:27px;border:none;background:transparent;cursor:pointer;
+  font-size:16px;font-weight:900;color:var(--pd);transition:.15s;
+}
+#bkf .qty-ctrl button:hover{background:var(--p);color:#fff}
+#bkf .qty-ctrl input{
+  width:32px;border:none;text-align:center;font-weight:800;
+  font-size:13px;color:var(--ink);outline:none;background:transparent;
+  -moz-appearance:textfield;
+}
+#bkf .qty-ctrl input::-webkit-outer-spin-button,#bkf .qty-ctrl input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#bkf .pcard-add{
+  flex:1;min-width:0;min-height:42px;padding:9px 10px;border-radius:11px;
+  font-size:12.5px;line-height:1.1;white-space:nowrap;
+}
+#bkf .add-short{display:none}
+
+/* ─── 3D SECTION DIVIDER ─── */
+#bkf .divider{
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,107,0,.2),rgba(255,209,102,.3),rgba(255,107,0,.2),transparent);
+  margin:0;border:none;
+  position:relative;
+}
+#bkf .divider::after{
+  content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-size:14px;color:var(--p);background:var(--bg);padding:0 12px;
+}
+
+/* ─── FLOATING CART ─── */
+#bkf .float-cart{
+  position:fixed;top:20px;right:20px;z-index:9999;
+  display:none;align-items:center;gap:12px;
+  padding:10px 16px 10px 10px;
+  min-width:230px;
+  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(255,248,237,.95));
+  border:1px solid rgba(255,107,0,.25);
+  border-radius:999px;
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 -2px 0 rgba(200,78,0,.1) inset,0 12px 40px rgba(18,16,14,.18),0 24px 60px rgba(255,107,0,.12);
+  backdrop-filter:blur(20px);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+#bkf .float-cart.is-visible{display:inline-flex;animation:cartPop .3s ease both}
+#bkf .float-cart:hover{transform:translateY(-3px);box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 16px 50px rgba(18,16,14,.22),0 30px 72px rgba(255,107,0,.15)}
+@keyframes cartPop{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+#bkf .fc-icon{
+  width:46px;height:46px;border-radius:999px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#FF8A35,var(--pd));color:#fff;font-size:20px;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 0 var(--pd),0 6px 16px rgba(255,107,0,.4);
+  flex-shrink:0;
+}
+#bkf .fc-text strong{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+#bkf .fc-text small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-top:2px}
+#bkf .fc-badge{
+  margin-left:auto;width:28px;height:28px;border-radius:999px;
+  background:linear-gradient(135deg,#7C3AED,#FF4D8D);
+  color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;
+  box-shadow:0 4px 10px rgba(124,58,237,.4);
+}
+
+/* ─── DRAWER OVERLAY ─── */
+#bkf .drawer-overlay{
+  position:fixed;inset:0;z-index:10000;
+  background:rgba(12,10,8,.55);backdrop-filter:blur(8px);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
+}
+#bkf .drawer-overlay.open{opacity:1;pointer-events:auto}
+
+/* ─── SIDE DRAWER ─── */
+#bkf .drawer{
+  position:fixed;top:0;right:0;z-index:10001;
+  width:min(540px,100%);height:100vh;
+  background:linear-gradient(180deg,#FFFDF9 0%,#FFF8F0 100%);
+  border-left:1px solid rgba(255,107,0,.2);
+  box-shadow:-40px 0 100px rgba(12,10,8,.25);
+  transform:translateX(108%);transition:transform .3s cubic-bezier(.2,.85,.2,1);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+#bkf .drawer.open{transform:translateX(0)}
+
+/* Drawer 3D top */
+#bkf .drawer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#FF4D8D,#FF6B00,#FFD166);
+}
+
+#bkf .drawer-head{
+  padding:24px 22px 18px;
+  border-bottom:1px solid rgba(255,107,0,.12);
+  background:rgba(255,255,255,.8);backdrop-filter:blur(14px);
+  position:relative;
+}
+#bkf .drawer-head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#bkf .drawer-head h3{font-size:24px;font-weight:900;letter-spacing:-.04em;color:var(--ink);margin-bottom:4px}
+#bkf .drawer-head p{font-size:13.5px;color:var(--mute);font-weight:600}
+#bkf .drawer-close{
+  width:40px;height:40px;border:1px solid rgba(255,107,0,.2);
+  border-radius:12px;background:#fff;cursor:pointer;
+  font-size:20px;color:var(--mute);display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);transition:.2s;
+}
+#bkf .drawer-close:hover{background:var(--p);color:#fff;border-color:var(--p)}
+
+/* Drawer steps */
+#bkf .drawer-steps{display:flex;gap:10px;margin-top:16px}
+#bkf .dstep{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;
+  border-radius:10px;font-size:13px;font-weight:700;color:var(--mute);
+  border:1px solid transparent;transition:.2s;flex:1;justify-content:center;
+}
+#bkf .dstep.active{
+  background:linear-gradient(135deg,rgba(255,107,0,.12),rgba(255,209,102,.1));
+  border-color:rgba(255,107,0,.2);color:var(--pd);
+}
+#bkf .dstep-num{
+  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  font-size:12px;font-weight:900;background:rgba(255,107,0,.12);color:var(--pd);
+}
+#bkf .dstep.active .dstep-num{background:linear-gradient(135deg,var(--p),var(--gold));color:#fff;box-shadow:0 3px 8px rgba(255,107,0,.3)}
+
+#bkf .drawer-body{flex:1;overflow-y:auto;padding:20px 22px}
+#bkf .drawer-panel{display:none}
+#bkf .drawer-panel.active{display:block}
+
+/* Cart in drawer */
+#bkf .cart-empty-state{
+  text-align:center;padding:40px 20px;
+  background:linear-gradient(135deg,#FFF8F0,#FFF5E0);
+  border:1.5px dashed rgba(255,107,0,.25);border-radius:18px;
+  font-size:14px;font-weight:600;color:var(--mute);
+}
+#bkf .cart-empty-state .empty-icon{font-size:40px;margin-bottom:12px}
+
+#bkf .cart-line{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;
+  padding:14px;border-radius:16px;
+  background:#fff;border:1px solid rgba(255,107,0,.1);
+  margin-bottom:10px;
+  box-shadow:0 2px 8px rgba(18,16,14,.04);
+}
+#bkf .cart-line strong{display:block;font-size:14px;font-weight:800;color:var(--ink);margin-bottom:3px}
+#bkf .cart-line small{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:6px}
+#bkf .cart-remove{border:none;background:transparent;color:#DC2626;font-size:12px;font-weight:800;cursor:pointer;padding:0}
+#bkf .cart-items-wrap{max-height:340px;overflow-y:auto;padding-right:2px}
+
+#bkf .cart-total-box{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;margin:16px 0;
+  background:linear-gradient(135deg,#FFF8F0,#FEF9E8);
+  border:1px solid rgba(255,107,0,.18);border-radius:16px;
+  font-size:22px;font-weight:900;color:var(--pd);letter-spacing:-.03em;
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 4px 12px rgba(255,107,0,.08);
+}
+#bkf .secure-trust{
+  display:flex;justify-content:center;gap:16px;padding:12px;
+  background:#F0FDF4;border:1px solid rgba(16,169,110,.15);border-radius:12px;
+  font-size:12px;font-weight:700;color:var(--gd);margin-bottom:14px;
+}
+#bkf .back-btn{
+  background:transparent;border:1.5px solid rgba(255,107,0,.25);color:var(--mute);
+  border-radius:12px;padding:11px 20px;font-size:14px;font-weight:700;
+  cursor:pointer;transition:.2s;display:block;width:100%;text-align:center;margin-top:10px;
+}
+#bkf .back-btn:hover{border-color:var(--p);color:var(--pd)}
+#bkf .drawer-note{font-size:12px;color:var(--mute);text-align:center;margin-top:12px;line-height:1.6}
+
+/* ─── FORM INSIDE DRAWER ─── */
+#bkf .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#bkf .field{display:flex;flex-direction:column;gap:6px}
+#bkf .field.full{grid-column:1/-1}
+#bkf .field label{font-size:12.5px;font-weight:700;color:var(--ink)}
+#bkf .field input,#bkf .field select,#bkf .field textarea{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1.5px solid rgba(255,107,0,.2);font-size:14px;
+  background:rgba(255,255,255,.92);color:var(--ink);outline:none;
+  transition:border-color .2s,box-shadow .2s;font-family:inherit;
+}
+#bkf .field input:focus,#bkf .field select:focus,#bkf .field textarea:focus{
+  border-color:rgba(255,107,0,.55);
+  box-shadow:0 0 0 4px rgba(255,107,0,.1);
+}
+#bkf .field textarea{min-height:88px;resize:vertical}
+
+/* ─── TRUST CARDS ─── */
+#bkf .trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#bkf .trust-card{
+  background:linear-gradient(160deg,#fff,#FFF8F0);
+  border:1px solid rgba(255,107,0,.12);border-radius:22px;padding:26px 22px;
+  text-align:center;
+  box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -3px 0 rgba(200,78,0,.08) inset,0 8px 24px rgba(18,16,14,.06);
+  transition:transform .25s,box-shadow .25s;
+}
+#bkf .trust-card:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(255,255,255,.95) inset,0 -3px 0 rgba(200,78,0,.12) inset,0 16px 48px rgba(18,16,14,.1)}
+#bkf .trust-icon{font-size:32px;margin-bottom:14px;display:block}
+#bkf .trust-card h3{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+#bkf .trust-card p{font-size:13.5px;color:var(--mute);line-height:1.7}
+
+/* ─── FAQ ─── */
+#bkf .faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+#bkf .faq-card{
+  background:linear-gradient(160deg,#fff,#FFF8F0);
+  border:1px solid rgba(255,107,0,.12);border-radius:20px;padding:24px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 6px 20px rgba(18,16,14,.05);
+  transition:transform .2s;
+}
+#bkf .faq-card:hover{transform:translateY(-3px)}
+#bkf .faq-q{font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:10px;display:flex;align-items:flex-start;gap:10px;line-height:1.3;letter-spacing:-.02em}
+#bkf .faq-q::before{content:'Q';min-width:26px;height:26px;background:linear-gradient(135deg,var(--p),var(--gold));color:#fff;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:900;box-shadow:0 3px 8px rgba(255,107,0,.3)}
+#bkf .faq-a{font-size:13.5px;color:var(--mute);line-height:1.75;padding-left:36px}
+
+/* ─── STICKY BOTTOM CART ─── */
+#bkf .sticky-bar{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);
+  width:calc(100% - 28px);max-width:540px;
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(255,107,0,.22);border-radius:999px;
+  box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 16px 50px rgba(18,16,14,.2),0 24px 64px rgba(255,107,0,.12);
+  padding:8px;
+  display:none;align-items:center;justify-content:space-between;gap:12px;
+  z-index:9998;backdrop-filter:blur(20px);
+}
+#bkf .sticky-bar span{padding-left:14px;font-weight:800;color:var(--pd);letter-spacing:-.02em;font-size:15px}
+
+/* ─── TOAST ─── */
+#bkf .toast{
+  position:fixed;top:20px;right:20px;z-index:99999;
+  background:linear-gradient(135deg,#10A96E,#07704A);color:#fff;
+  padding:13px 18px;border-radius:16px;font-weight:700;font-size:14px;
+  box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 0 #05533A,0 12px 32px rgba(16,169,110,.4);
+  display:none;animation:toastIn .25s ease;
+}
+@keyframes toastIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── FLOATING EMOJIS (ambient) ─── */
+#bkf .floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#bkf .floaty{
+  position:absolute;font-size:clamp(20px,3vw,32px);opacity:0;
+  animation:floatUp var(--dur,8s) var(--delay,0s) infinite ease-in-out;
+}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) rotate(0deg) scale(.8)}10%{opacity:.25}50%{opacity:.18;transform:translateY(-120px) rotate(15deg) scale(1)}90%{opacity:.1}100%{opacity:0;transform:translateY(-240px) rotate(30deg) scale(.6)}}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1100px){
+  #bkf .prod-grid{grid-template-columns:repeat(3,1fr)}
+  #bkf .trust-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:900px){
+  #bkf .trust-strip{grid-template-columns:repeat(2,1fr)}
+  #bkf .hiw-grid{grid-template-columns:1fr}
+  #bkf .prod-grid{grid-template-columns:repeat(2,1fr)}
+  #bkf .faq-grid{grid-template-columns:1fr}
+  #bkf .form-grid{grid-template-columns:1fr}
+  #bkf .field.full{grid-column:1}
+}
+@media(max-width:600px){
+  #bkf .prod-grid{grid-template-columns:1fr;gap:14px}
+  #bkf .trust-strip{grid-template-columns:1fr}
+  #bkf .trust-grid{grid-template-columns:1fr}
+  #bkf .hero h1{font-size:32px}
+  #bkf .pcard-img{height:150px}
+  #bkf .pcard-body{padding:13px}
+}
+@media(max-width:380px){
+  #bkf .add-long{display:none}
+  #bkf .add-short{display:inline}
+  #bkf .qty-label{display:none}
+}
+
+/* ─── BKF BRANDED HEADER ─── */
+#bkf .bkf-brand-shell{
+  position:relative;z-index:4;
+  width:min(1400px,calc(100% - 32px));
+  margin:18px auto 12px;
+}
+#bkf .bkf-brand-header{
+  display:grid;
+  grid-template-columns:minmax(190px,250px) minmax(320px,1fr) minmax(230px,300px);
+  align-items:stretch;
+  gap:18px;
+  min-height:128px;
+  padding:14px;
+  border-radius:26px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.96),rgba(255,247,235,.94)),
+    radial-gradient(circle at 50% 0%,rgba(255,170,80,.18),transparent 55%);
+  border:1px solid rgba(255,107,0,.18);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 -3px 0 rgba(201,78,0,.08) inset,
+    0 12px 34px rgba(18,16,14,.10),
+    0 28px 70px rgba(255,107,0,.10);
+  overflow:hidden;
+  position:relative;
+}
+#bkf .bkf-brand-header::before{
+  content:'';
+  position:absolute;left:0;right:0;top:0;height:5px;
+  background:linear-gradient(90deg,#FF6B00,#FFB000,#10A96E,#FF4D8D,#FF6B00);
+  background-size:250% 100%;
+  animation:bkfHeaderGlow 9s linear infinite;
+}
+@keyframes bkfHeaderGlow{to{background-position:250% 0}}
+
+#bkf .bkf-logo-panel{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100px;
+  padding:10px 16px;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,107,0,.26),transparent 34%),
+    linear-gradient(145deg,#171717,#050505);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.14) inset,
+    0 8px 18px rgba(0,0,0,.20);
+}
+#bkf .bkf-brand-logo{
+  display:block;
+  width:min(100%,220px);
+  max-height:100px;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 12px rgba(0,0,0,.20));
+}
+
+#bkf .bkf-brand-center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:10px 8px;
+}
+#bkf .bkf-brand-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--p);font-size:11px;font-weight:900;
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;
+}
+#bkf .bkf-brand-title{
+  font-size:clamp(27px,3.2vw,46px);
+  line-height:1;font-weight:950;letter-spacing:-.045em;
+  color:var(--ink);
+  text-wrap:balance;
+}
+#bkf .bkf-brand-title span{
+  background:linear-gradient(135deg,#FF6B00,#E8A800,#D42B6A);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#bkf .bkf-brand-tagline{
+  margin-top:9px;color:var(--mute);font-size:13.5px;
+  font-weight:700;letter-spacing:.015em;
+}
+#bkf .bkf-brand-mini{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:11px;
+}
+#bkf .bkf-brand-mini span{
+  padding:5px 9px;border-radius:999px;font-size:10.5px;font-weight:800;
+  color:var(--gd);background:#ECFDF5;border:1px solid rgba(16,169,110,.16);
+}
+
+#bkf .bkf-brand-contact{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  text-align:right;
+  border-radius:18px;padding:17px 17px 14px;
+  color:#fff;
+  background:
+    radial-gradient(circle at 85% 0%,rgba(255,216,110,.25),transparent 42%),
+    linear-gradient(145deg,#C94E00,#FF6B00);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.22) inset,
+    0 7px 0 #9A3500,
+    0 12px 24px rgba(201,78,0,.24);
+}
+#bkf .bkf-contact-label{
+  font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(255,255,255,.78);margin-bottom:auto;
+}
+#bkf .bkf-contact-address{
+  font-size:14px;font-weight:900;line-height:1.3;margin-top:14px;
+}
+#bkf .bkf-contact-details{
+  font-size:11.5px;line-height:1.55;font-weight:700;color:rgba(255,255,255,.88);
+  margin-top:7px;
+}
+#bkf .bkf-contact-details a{color:#fff;text-decoration:none!important}
+
+/* ─── 3D PARTY DECORATIONS ─── */
+#bkf .bkf-party-layer{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+#bkf .bkf-balloon{
+  position:absolute;width:46px;height:58px;border-radius:52% 48% 50% 50%;
+  opacity:.48;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.92) 0 7%,transparent 8%),
+    radial-gradient(circle at 38% 35%,rgba(255,255,255,.32),transparent 24%),
+    linear-gradient(145deg,var(--b1),var(--b2));
+  box-shadow:
+    inset -7px -10px 13px rgba(0,0,0,.16),
+    inset 7px 7px 13px rgba(255,255,255,.18),
+    0 12px 24px rgba(18,16,14,.14);
+  animation:bkfBalloonDrift var(--speed,15s) var(--wait,0s) infinite ease-in-out;
+  transform-origin:50% 115%;
+}
+#bkf .bkf-balloon::before{
+  content:'';position:absolute;left:17px;bottom:-8px;
+  width:12px;height:12px;
+  background:var(--b2);clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+#bkf .bkf-balloon::after{
+  content:'';position:absolute;left:22px;top:64px;width:1.5px;height:125px;
+  background:linear-gradient(rgba(90,75,63,.55),transparent);
+  transform:rotate(var(--string-tilt,2deg));
+}
+@keyframes bkfBalloonDrift{
+  0%{transform:translate3d(0,30px,0) rotate(-7deg) scale(.92)}
+  35%{transform:translate3d(34px,-90px,0) rotate(8deg) scale(1)}
+  70%{transform:translate3d(-22px,-180px,0) rotate(-5deg) scale(.96)}
+  100%{transform:translate3d(18px,-300px,0) rotate(9deg) scale(.90)}
+}
+#bkf .bkf-confetti{
+  position:absolute;width:12px;height:22px;border-radius:4px;
+  background:linear-gradient(135deg,var(--c1),var(--c2));
+  opacity:.38;
+  box-shadow:0 7px 14px rgba(18,16,14,.10);
+  animation:bkfConfetti var(--speed,13s) var(--wait,0s) infinite linear;
+}
+@keyframes bkfConfetti{
+  0%{transform:translate3d(0,-80px,0) rotate(0deg)}
+  100%{transform:translate3d(var(--travel,80px),110vh,0) rotate(720deg)}
+}
+
+/* Keep decorations behind all readable content without changing fixed cart/drawer positioning. */
+#bkf .ticker{position:relative;z-index:2}
+
+/* ─── PRODUCT ACTION OVERFLOW FIX ─── */
+#bkf .pcard{container-type:inline-size}
+#bkf .pcard-actions{
+  display:grid;
+  grid-template-columns:106px minmax(0,1fr);
+  align-items:stretch;
+  gap:7px;
+  width:100%;
+  min-width:0;
+}
+#bkf .qty-row{
+  width:106px;min-width:0;
+  justify-content:space-between;
+  overflow:hidden;
+}
+#bkf .qty-label{font-size:10.5px;flex:0 0 auto}
+#bkf .qty-ctrl{height:31px;min-width:0;flex:0 0 auto}
+#bkf .qty-ctrl button{width:23px}
+#bkf .qty-ctrl input{width:29px}
+#bkf .pcard-add{
+  width:100%;max-width:100%;min-width:0;
+  overflow:hidden;
+  padding:8px 6px;
+  font-size:10.8px;
+  letter-spacing:-.025em;
+  white-space:nowrap;
+}
+#bkf .pcard-add span{display:inline-block;max-width:100%;overflow:hidden;text-overflow:clip}
+#bkf .add-short{display:none}
+
+@container (max-width:275px){
+  #bkf .qty-label{display:none}
+  #bkf .qty-row{width:84px}
+  #bkf .pcard-actions{grid-template-columns:84px minmax(0,1fr)}
+  #bkf .add-long{display:none}
+  #bkf .add-short{display:inline}
+}
+@container (max-width:245px){
+  #bkf .pcard-actions{grid-template-columns:78px minmax(0,1fr);gap:5px}
+  #bkf .qty-row{width:78px;padding:3px}
+  #bkf .qty-ctrl button{width:21px}
+  #bkf .qty-ctrl input{width:27px}
+  #bkf .pcard-add{font-size:10px;padding-inline:4px}
+}
+
+/* ─── HEADER RESPONSIVE ─── */
+@media(max-width:980px){
+  #bkf .bkf-brand-header{
+    grid-template-columns:190px 1fr;
+  }
+  #bkf .bkf-brand-contact{
+    grid-column:1/-1;
+    min-height:84px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:end;column-gap:20px;
+  }
+  #bkf .bkf-contact-label{margin:0;align-self:start;text-align:left}
+  #bkf .bkf-contact-address,#bkf .bkf-contact-details{margin-top:0}
+}
+@media(max-width:650px){
+  #bkf .bkf-brand-shell{width:min(100% - 20px,1400px);margin-top:10px}
+  #bkf .bkf-brand-header{
+    grid-template-columns:1fr;
+    gap:10px;padding:10px;border-radius:21px;
+  }
+  #bkf .bkf-logo-panel{min-height:86px}
+  #bkf .bkf-brand-logo{max-height:82px;width:min(100%,260px)}
+  #bkf .bkf-brand-center{padding:8px 4px}
+  #bkf .bkf-brand-title{font-size:29px}
+  #bkf .bkf-brand-contact{
+    grid-column:auto;display:flex;min-height:105px;text-align:center;
+    align-items:center;justify-content:center;
+  }
+  #bkf .bkf-contact-label{margin:0 0 7px;text-align:center}
+  #bkf .bkf-contact-address{margin-top:0}
+  #bkf .bkf-balloon{opacity:.28;transform:scale(.8)}
+}
+
+</style>
+
+<!-- ── FLOATING AMBIENT EMOJIS ── -->
+<div class="floaties" aria-hidden="true">
+  <span class="floaty" style="left:5%;--dur:9s;--delay:0s">🎂</span>
+  <span class="floaty" style="left:15%;--dur:11s;--delay:2s">🎈</span>
+  <span class="floaty" style="left:28%;--dur:8s;--delay:4s">🎁</span>
+  <span class="floaty" style="left:72%;--dur:10s;--delay:1s">😊</span>
+  <span class="floaty" style="left:84%;--dur:9s;--delay:3s">🎊</span>
+  <span class="floaty" style="left:92%;--dur:12s;--delay:5s">🌟</span>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="bkfToast" role="alert" aria-live="polite"></div>
+
+<!-- ── FLOATING CART ── -->
+<div class="float-cart" id="bkfFloatCart" role="button" tabindex="0" aria-label="Open gift cart">
+  <div class="fc-icon">🛍️</div>
+  <div class="fc-text">
+    <strong>Gift Cart</strong>
+    <small id="bkfFCSummary">0 items • ₹0</small>
+  </div>
+  <div class="fc-badge" id="bkfFCCount">0</div>
+</div>
+
+<!-- ── DRAWER OVERLAY ── -->
+<div class="drawer-overlay" id="bkfOverlay" aria-hidden="true"></div>
+
+<!-- ── SIDE DRAWER ── -->
+<aside class="drawer" id="bkfDrawer" aria-hidden="true" aria-label="Gift cart drawer">
+  <div class="drawer-head">
+    <div class="drawer-head-row">
+      <div>
+        <h3>🛍️ Your Gift Cart</h3>
+        <p>Review items, add donor details &amp; proceed to payment.</p>
+      </div>
+      <button class="drawer-close" id="bkfDrawerClose" type="button" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-steps">
+      <div class="dstep active" id="bkfStepCart">
+        <div class="dstep-num">1</div> Cart Review
+      </div>
+      <div class="dstep" id="bkfStepDetails">
+        <div class="dstep-num">2</div> Donor Details
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-body">
+    <!-- PANEL 1: Cart -->
+    <div class="drawer-panel active" id="bkfCartPanel">
+      <div class="cart-items-wrap" id="bkfCartItems">
+        <div class="cart-empty-state">
+          <div class="empty-icon">🛒</div>
+          Your cart is empty.<br>Add items from the store below.
+        </div>
+      </div>
+      <div class="cart-total-box">
+        <span>Total</span>
+        <span id="bkfCartTotal">₹0</span>
+      </div>
+      <div class="secure-trust">
+        <span>🔒 Secure Pay</span>
+        <span>📧 Email Receipt</span>
+        <span>📜 Donation Slip</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="bkfProceedBtn" type="button">Proceed to Donor Details →</button>
+      <button class="back-btn" id="bkfContinueBtn" type="button">← Continue Adding Items</button>
+    </div>
+
+    <!-- PANEL 2: Donor Details -->
+    <div class="drawer-panel" id="bkfDetailsPanel">
+      <h4 style="font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);margin-bottom:18px">Donor &amp; Occasion Details</h4>
+      <div class="form-grid">
+        <div class="field"><label>Donor Name *</label><input type="text" id="donorName" placeholder="Your full name" required></div>
+        <div class="field"><label>Mobile *</label><input type="tel" id="donorPhone" placeholder="10-digit mobile" required></div>
+        <div class="field"><label>Email *</label><input type="email" id="donorEmail" placeholder="you@example.com" required></div>
+        <div class="field"><label>Need 80G Receipt?</label><select id="need80g"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div class="field"><label>PAN Number</label><input type="text" id="donorPan" placeholder="If 80G needed"></div>
+        <div class="field"><label>Occasion Type</label><select id="occasionType"><option>Birthday</option><option>Anniversary</option><option>Memorial Day</option><option>Festival</option><option>Corporate Donation</option><option>General Donation</option></select></div>
+        <div class="field"><label>Preferred Date</label><input type="date" id="celebrationDate"></div>
+        <div class="field"><label>Live Video Call?</label><select id="liveCall"><option value="No">No</option><option value="Yes">Yes</option></select></div>
+        <div class="field full"><label>Address (for receipt)</label><textarea id="donorAddress" placeholder="Your address"></textarea></div>
+        <div class="field full"><label>Cake Message / Special Note</label><textarea id="specialNote" placeholder="e.g. Happy Birthday Rahul — share blessings with children"></textarea></div>
+      </div>
+      <div class="cart-total-box" style="margin-top:18px">
+        <span>Payable Amount</span><span id="bkfDetailsTotal">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="bkfFinalPayBtn" type="button">Continue to Secure Payment →</button>
+      <button class="back-btn" id="bkfBackBtn" type="button">← Back to Cart Review</button>
+      <p class="drawer-note">Payment processed through Razorpay. Donation slip shared after confirmation.</p>
+    </div>
+  </div>
+</aside>
+
+
+<!-- ── BKF BRANDED WEBSITE HEADER ── -->
+<div class="bkf-brand-shell">
+  <header class="bkf-brand-header" aria-label="Bharte Kadam Foundation header">
+    <div class="bkf-logo-panel">
+      <img class="bkf-brand-logo" src="bkf-donation-products/bkf-logo.png" alt="Bharte Kadam Social Welfare Foundation logo">
+    </div>
+    <div class="bkf-brand-center">
+      <div class="bkf-brand-kicker">👣 One Step Forward</div>
+      <div class="bkf-brand-title"><span>Bharte Kadam</span> Foundation</div>
+      <div class="bkf-brand-tagline">One step forward, for a better tomorrow.</div>
+      <div class="bkf-brand-mini">
+        <span>12A &amp; 80G Registered</span>
+        <span>NITI Aayog Registered</span>
+        <span>CSR Eligible</span>
+      </div>
+    </div>
+    <div class="bkf-brand-contact">
+      <div class="bkf-contact-label">Visit • Volunteer • Collaborate</div>
+      <div class="bkf-contact-address">📍 Rohini, Delhi – 110085</div>
+      <div class="bkf-contact-details">
+        📞 <a href="tel:+919717667888">+91 97176 67888</a><br>
+        ✉ <a href="mailto:contact@bhartekadamfoundation.org">contact@bhartekadamfoundation.org</a><br>
+        🌐 bhartekadamfoundation.org
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ── MOVING 3D BALLOONS & PARTY DECOR ── -->
+<div class="bkf-party-layer" aria-hidden="true">
+  <span class="bkf-balloon" style="left:2%;top:68%;--b1:#FF7A59;--b2:#D93657;--speed:17s;--wait:-4s;--string-tilt:-4deg"></span>
+  <span class="bkf-balloon" style="left:8%;top:112%;--b1:#FFD166;--b2:#FF8A00;--speed:20s;--wait:-11s;--string-tilt:5deg"></span>
+  <span class="bkf-balloon" style="right:5%;top:78%;--b1:#8B5CF6;--b2:#D42B6A;--speed:18s;--wait:-8s;--string-tilt:-3deg"></span>
+  <span class="bkf-balloon" style="right:12%;top:125%;--b1:#3DDC97;--b2:#0B7A4F;--speed:22s;--wait:-15s;--string-tilt:4deg"></span>
+  <span class="bkf-balloon" style="left:52%;top:145%;--b1:#38BDF8;--b2:#2563EB;--speed:24s;--wait:-17s;--string-tilt:2deg"></span>
+  <i class="bkf-confetti" style="left:12%;top:0;--c1:#FF6B00;--c2:#FFD166;--speed:15s;--wait:-3s;--travel:95px"></i>
+  <i class="bkf-confetti" style="left:29%;top:0;--c1:#D42B6A;--c2:#7C3AED;--speed:18s;--wait:-12s;--travel:-60px"></i>
+  <i class="bkf-confetti" style="left:67%;top:0;--c1:#10A96E;--c2:#38BDF8;--speed:17s;--wait:-7s;--travel:55px"></i>
+  <i class="bkf-confetti" style="left:88%;top:0;--c1:#FFD166;--c2:#FF6B00;--speed:20s;--wait:-16s;--travel:-90px"></i>
+</div>
+
+<!-- ── TICKER ── -->
+<div class="ticker" aria-label="BKF certifications">
+  <div class="ticker-t">
+    <span>🏛️ Govt Registered NGO</span><span>📋 NITI Aayog NGO Darpan</span><span>📜 12A &amp; 80G Certified</span><span>🤝 CSR Eligible Under Section 135</span><span>😊 550+ Children Supported</span><span>🌱 100+ Trees Planted</span><span>⭐ 227 Google Reviews — 5 Stars</span><span>🏛️ Govt Registered NGO</span><span>📋 NITI Aayog NGO Darpan</span><span>📜 12A &amp; 80G Certified</span><span>🤝 CSR Eligible Under Section 135</span><span>😊 550+ Children Supported</span><span>🌱 100+ Trees Planted</span><span>⭐ 227 Google Reviews — 5 Stars</span>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<div class="bkf-wrap">
+  <section class="hero" role="banner">
+    <div class="hero-badge">🎉 Celebrate With BKF Children · Delhi NCR</div>
+    <h1>Turn Your <span>Special Day</span><br>Into 1000 Smiles</h1>
+    <p>Sponsor food, cake, gifts, stationery, and groceries for underprivileged children through Bharte Kadam Foundation — and experience the joy of giving on your birthday, anniversary, or festival.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#bkf-products">🎁 Build My Smile Basket</a>
+      <button class="btn btn-ghost" type="button" id="bkfHeroCartBtn">🛍️ View Gift Cart</button>
+    </div>
+  </section>
+
+  <!-- ── TRUST STRIP ── -->
+  <div class="trust-strip" aria-label="Why donors trust BKF">
+    <div class="trust-pill"><div class="tp-icon tp-icon-g">🔒</div><div class="tp-label"><strong>Secure Payment</strong><small>Razorpay checkout</small></div></div>
+    <div class="trust-pill"><div class="tp-icon tp-icon-b">📜</div><div class="tp-label"><strong>Donation Slip</strong><small>Sent after payment</small></div></div>
+    <div class="trust-pill"><div class="tp-icon tp-icon-p">📸</div><div class="tp-label"><strong>Photo Updates</strong><small>Post distribution</small></div></div>
+    <div class="trust-pill"><div class="tp-icon tp-icon-y">🤝</div><div class="tp-label"><strong>Ground Impact</strong><small>BKF team delivers</small></div></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="sec" aria-labelledby="hiw-title">
+    <div class="sec-head">
+      <div class="sec-eye">Simple 3-step process</div>
+      <h2 class="sec-h2" id="hiw-title">How It Works</h2>
+      <p class="sec-sub">From choosing items to seeing children smile — here's your journey to becoming a Smile Sponsor.</p>
+    </div>
+    <div class="hiw-grid">
+      <div class="hiw-card">
+        <div class="hiw-num">1</div>
+        <div class="hiw-title">Choose Package or Items</div>
+        <p class="hiw-desc">Pick a ready-made celebration package or build your own basket with food, snacks, fruits, gifts, or grocery items — one item at a time.</p>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-num">2</div>
+        <div class="hiw-title">Add to Gift Cart &amp; Share Details</div>
+        <p class="hiw-desc">Select quantities, add items to your Gift Cart, then share your occasion details, celebration date, and any special message for the children.</p>
+      </div>
+      <div class="hiw-card">
+        <div class="hiw-num">3</div>
+        <div class="hiw-title">Pay Securely &amp; Get Confirmation</div>
+        <p class="hiw-desc">Complete payment through Razorpay. Receive your donation slip, then BKF delivers the celebration on the ground with photo updates.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── PRODUCTS ── -->
+  <section class="sec" id="bkf-products" aria-labelledby="prod-title">
+    <div class="sec-head">
+      <div class="sec-eye">Sponsor a smile</div>
+      <h2 class="sec-h2" id="prod-title">Choose What to Sponsor</h2>
+      <p class="sec-sub">Every item you pick turns into a real smile. Build your Smile Basket from celebration packages, food, fruits, gifts, stationery, and groceries.</p>
+    </div>
+
+    <div class="tabs-wrap" id="bkfTabs" role="tablist">
+      <button class="tab active" data-filter="all" role="tab" aria-selected="true">🌟 All</button>
+      <button class="tab" data-filter="package" role="tab">🎉 Packages</button>
+      <button class="tab" data-filter="food" role="tab">🍛 Food</button>
+      <button class="tab" data-filter="snacks" role="tab">🍫 Snacks</button>
+      <button class="tab" data-filter="fruits" role="tab">🍎 Fruits</button>
+      <button class="tab" data-filter="gifts" role="tab">🎁 Gifts</button>
+      <button class="tab" data-filter="grocery" role="tab">🛒 Grocery</button>
+      <button class="tab" data-filter="addon" role="tab">✨ Add-ons</button>
+    </div>
+
+    <div class="prod-grid" id="bkfProdGrid" role="list"></div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── WHY TRUST BKF ── -->
+  <section class="sec" aria-labelledby="trust-title">
+    <div class="sec-head">
+      <div class="sec-eye">Transparency &amp; trust</div>
+      <h2 class="sec-h2" id="trust-title">Why Donors Choose BKF</h2>
+      <p class="sec-sub">Complete transparency from donation to delivery — every rupee lands on the ground with dignity and care.</p>
+    </div>
+    <div class="trust-grid">
+      <div class="trust-card">
+        <span class="trust-icon">📜</span>
+        <h3>Donation Receipt</h3>
+        <p>Receive a formal donation slip after every successful payment, with 80G option for tax benefits.</p>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">📸</span>
+        <h3>Photo &amp; Video Updates</h3>
+        <p>BKF shares real event photos and videos after the celebration or distribution is completed.</p>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">🎁</span>
+        <h3>Real Ground Impact</h3>
+        <p>Food, gifts, stationery, and groceries physically reach underprivileged children and families.</p>
+      </div>
+      <div class="trust-card">
+        <span class="trust-icon">🙏</span>
+        <h3>Meaningful Celebration</h3>
+        <p>Your birthday or anniversary becomes a story of kindness that lasts in children's hearts.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── FAQ ── -->
+  <section class="sec" aria-labelledby="faq-title">
+    <div class="sec-head">
+      <div class="sec-eye">Common questions</div>
+      <h2 class="sec-h2" id="faq-title">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-card">
+        <div class="faq-q">Will I get a donation receipt?</div>
+        <p class="faq-a">Yes. After payment, BKF generates and shares a donation slip. If you need an 80G receipt for tax deduction, select Yes in the form and provide your PAN number.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Can I choose a celebration date?</div>
+        <p class="faq-a">Yes, enter your preferred date during checkout. The BKF team will confirm based on availability and coordinate the distribution accordingly.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Will I get photos or videos?</div>
+        <p class="faq-a">Yes. BKF shares event or distribution photos and videos with donors after the celebration is completed on the ground.</p>
+      </div>
+      <div class="faq-card">
+        <div class="faq-q">Can I request a live video call?</div>
+        <p class="faq-a">Yes. Select the live video call option during checkout. The team will coordinate a live WhatsApp/video call during cake cutting or distribution if feasible.</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /bkf-wrap -->
+
+<!-- ── STICKY BAR ── -->
+<div class="sticky-bar" id="bkfStickyBar" role="complementary" aria-label="Cart summary">
+  <span id="bkfStickyTotal">Gift Cart: ₹0</span>
+  <button class="btn btn-primary btn-sm" id="bkfStickyBtn" type="button">View Cart →</button>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var CHECKOUT_URL = '/checkout/';
+  var IMG_DIR = 'bkf-donation-products/';
+
+  var products = [
+    {id:'smiles',cat:'package',name:'Smiles Package',price:2500,unit:'Up to 40 kids',emoji:'🎉',img:IMG_DIR+'smiles-package.jpg',desc:'Cake, snacks, juice, decoration, group photo, and thank-you note.'},
+    {id:'joy',cat:'package',name:'Joy Package',price:5100,unit:'Up to 40 kids',emoji:'🥳',img:IMG_DIR+'joy-package.jpg',desc:'Cake, meal packets, soft drink, decoration, and group photo.'},
+    {id:'happiness',cat:'package',name:'Happiness Spreader',price:7100,unit:'Up to 40 kids',emoji:'😄',img:IMG_DIR+'happiness-spreader-package.jpg',desc:'Complete celebration — food, cake, decoration, and photo updates.'},
+    {id:'grocery-relief',cat:'grocery',name:'Grocery Relief Package',price:4100,unit:'For 21 people',emoji:'🛒',img:IMG_DIR+'grocery-relief-package.jpg',desc:'Essential grocery support for people and families in need.'},
+
+    {id:'samosa',cat:'food',name:'Samosa',price:15,unit:'Per child',emoji:'🫓',img:IMG_DIR+'samosa.jpg',desc:'Fresh samosas for children during the celebration.'},
+    {id:'patties',cat:'food',name:'Veg Patties',price:25,unit:'Per child',emoji:'🥪',img:IMG_DIR+'veg-patties.jpg',desc:'Tasty veg patties as a snack item for kids.'},
+    {id:'rajma-rice',cat:'food',name:'Rajma Rice',price:60,unit:'Per child',emoji:'🍛',img:IMG_DIR+'rajma-rice-packet.jpg',desc:'Packed rajma rice meal for one child.'},
+    {id:'chole-rice',cat:'food',name:'Chole Rice',price:60,unit:'Per child',emoji:'🍲',img:IMG_DIR+'chole-rice-packet.jpg',desc:'Packed chole rice meal for one child.'},
+    {id:'kadhi-rice',cat:'food',name:'Kadhi Rice',price:60,unit:'Per child',emoji:'🍱',img:IMG_DIR+'kadhi-rice-packet.jpg',desc:'Packed kadhi rice meal for one child.'},
+    {id:'chole-bhature',cat:'food',name:'Chole Bhature',price:70,unit:'Per child',emoji:'🍽️',img:IMG_DIR+'chole-bhature-packet.jpg',desc:'Packed chole bhature for one child.'},
+    {id:'puri-sabzi',cat:'food',name:'Puri Sabzi',price:60,unit:'Per child',emoji:'🥘',img:IMG_DIR+'puri-sabzi-packet.jpg',desc:'Fresh puri sabzi meal packet.'},
+    {id:'veg-biryani',cat:'food',name:'Veg Biryani',price:70,unit:'Per child',emoji:'🍚',img:IMG_DIR+'veg-biryani-packet.jpg',desc:'Packed veg biryani meal.'},
+    {id:'cake-slice',cat:'food',name:'Cake Slice',price:30,unit:'Per child',emoji:'🎂',img:IMG_DIR+'cake-slice.jpg',desc:'Sponsor cake slices for children.'},
+    {id:'laddu',cat:'food',name:'Sweet / Laddu',price:20,unit:'Per child',emoji:'🍮',img:IMG_DIR+'sweet-laddu.jpg',desc:'Sponsor sweets or laddu for children.'},
+
+    {id:'chips',cat:'snacks',name:'Chips Packet',price:10,unit:'Per child',emoji:'🥨',img:IMG_DIR+'chips-packet.jpg',desc:'Sponsor chips packets for celebration.'},
+    {id:'chocolate',cat:'snacks',name:'Chocolate',price:10,unit:'Per child',emoji:'🍫',img:IMG_DIR+'chocolate.jpg',desc:'Sponsor chocolates for children.'},
+    {id:'biscuit',cat:'snacks',name:'Biscuit Packet',price:10,unit:'Per child',emoji:'🍪',img:IMG_DIR+'biscuit-packet.jpg',desc:'Sponsor biscuit packets for children.'},
+    {id:'soft-drink',cat:'snacks',name:'Soft Drink',price:20,unit:'Per child',emoji:'🥤',img:IMG_DIR+'soft-drink.jpg',desc:'Sponsor soft drinks for the celebration.'},
+    {id:'juice',cat:'snacks',name:'Juice Pack',price:20,unit:'Per child',emoji:'🧃',img:IMG_DIR+'juice-pack.jpg',desc:'Sponsor juice packs for children.'},
+    {id:'water-bottle',cat:'snacks',name:'Water Bottle',price:10,unit:'Per child',emoji:'💧',img:IMG_DIR+'water-bottle.jpg',desc:'Sponsor drinking water bottles.'},
+
+    {id:'banana',cat:'fruits',name:'Banana',price:10,unit:'Per child',emoji:'🍌',img:IMG_DIR+'banana.jpg',desc:'Sponsor bananas for children.'},
+    {id:'apple',cat:'fruits',name:'Apple',price:25,unit:'Per child',emoji:'🍎',img:IMG_DIR+'apple.jpg',desc:'Sponsor apples for children.'},
+    {id:'fruit-pack',cat:'fruits',name:'Fruit Pack',price:30,unit:'Per child',emoji:'🍇',img:IMG_DIR+'fruit-pack.jpg',desc:'Sponsor a packed fruit set.'},
+    {id:'mixed-fruits',cat:'fruits',name:'Mixed Fruits',price:35,unit:'Per child',emoji:'🥝',img:IMG_DIR+'mixed-fruits.jpg',desc:'Banana, apple, and seasonal fruit combo.'},
+
+    {id:'cake-1kg',cat:'addon',name:'1 KG Birthday Cake',price:800,unit:'Fixed',emoji:'🎂',img:IMG_DIR+'birthday-cake-1kg.jpg',desc:'Sponsor a birthday cake for the celebration.'},
+    {id:'cake-2kg',cat:'addon',name:'2 KG Birthday Cake',price:1500,unit:'Fixed',emoji:'🎂',img:IMG_DIR+'birthday-cake-2kg.jpg',desc:'Sponsor a larger birthday cake.'},
+    {id:'decoration',cat:'addon',name:'Birthday Decoration',price:500,unit:'Fixed',emoji:'🎊',img:IMG_DIR+'birthday-decoration.jpg',desc:'Banner, balloons, and decoration setup.'},
+    {id:'banner',cat:'addon',name:'Birthday Banner',price:300,unit:'Fixed',emoji:'🎀',img:IMG_DIR+'birthday-banner.jpg',desc:'Sponsor a celebration banner.'},
+    {id:'party-caps',cat:'addon',name:'Party Caps',price:10,unit:'Per child',emoji:'🎓',img:IMG_DIR+'party-caps.jpg',desc:'Sponsor party caps for children.'},
+    {id:'certificate',cat:'addon',name:'Certificate / Memory Frame',price:200,unit:'Fixed',emoji:'🏅',img:IMG_DIR+'certificate-memory-frame.jpg',desc:'Gratitude certificate or memory frame.'},
+    {id:'live-call',cat:'addon',name:'Live Video Call',price:0,unit:'Request based',emoji:'📹',img:IMG_DIR+'live-video-call-request.jpg',desc:'Live video call during cake cutting or distribution.'},
+
+    {id:'return-gift',cat:'gifts',name:'Basic Return Gift',price:50,unit:'Per child',emoji:'🎁',img:IMG_DIR+'basic-return-gift.jpg',desc:'Sponsor a small gift for one child.'},
+    {id:'stationery-return',cat:'gifts',name:'Stationery Return Gift',price:75,unit:'Per child',emoji:'✏️',img:IMG_DIR+'stationery-return-gift.jpg',desc:'Notebook and pencil gift set.'},
+    {id:'toy-gift',cat:'gifts',name:'Toy Gift',price:100,unit:'Per child',emoji:'🧸',img:IMG_DIR+'toy-gift.jpg',desc:'Sponsor a small toy gift for one child.'},
+    {id:'notebook',cat:'gifts',name:'Notebook',price:30,unit:'Per child',emoji:'📓',img:IMG_DIR+'notebook.jpg',desc:'Sponsor notebooks for children.'},
+    {id:'pencil-set',cat:'gifts',name:'Pencil Set',price:20,unit:'Per child',emoji:'🖊️',img:IMG_DIR+'pencil-set.jpg',desc:'Pencil, eraser, and sharpener set.'},
+    {id:'stationery-kit',cat:'gifts',name:'Stationery Kit',price:100,unit:'Per child',emoji:'📚',img:IMG_DIR+'stationery-kit.jpg',desc:'Full stationery kit for one child.'},
+    {id:'drawing-kit',cat:'gifts',name:'Drawing / Color Kit',price:120,unit:'Per child',emoji:'🎨',img:IMG_DIR+'drawing-color-kit.jpg',desc:'Crayons, sketch pens, and drawing book.'},
+    {id:'school-bag',cat:'gifts',name:'School Bag',price:450,unit:'Per child',emoji:'🎒',img:IMG_DIR+'school-bag.jpg',desc:'Sponsor a school bag for a child.'},
+    {id:'study-kit',cat:'gifts',name:'Study Kit',price:150,unit:'Per child',emoji:'📐',img:IMG_DIR+'study-kit.jpg',desc:'Notebook and stationery combo.'},
+
+    {id:'atta',cat:'grocery',name:'Atta (Wheat Flour)',price:45,unit:'1 KG',emoji:'🌾',img:IMG_DIR+'atta-packet.jpg',desc:'Sponsor wheat flour for a family.'},
+    {id:'rice',cat:'grocery',name:'Rice',price:55,unit:'1 KG',emoji:'🍚',img:IMG_DIR+'rice-packet.jpg',desc:'Sponsor rice for grocery relief.'},
+    {id:'dal',cat:'grocery',name:'Dal',price:120,unit:'1 KG',emoji:'🫘',img:IMG_DIR+'dal-packet.jpg',desc:'Sponsor dal for a family.'},
+    {id:'oil',cat:'grocery',name:'Cooking Oil',price:150,unit:'1 Litre',emoji:'🫙',img:IMG_DIR+'oil-packet-bottle.jpg',desc:'Sponsor cooking oil for a family.'},
+    {id:'sugar',cat:'grocery',name:'Sugar',price:50,unit:'1 KG',emoji:'🍬',img:IMG_DIR+'sugar-packet.jpg',desc:'Sponsor sugar for grocery relief.'},
+    {id:'salt',cat:'grocery',name:'Salt',price:20,unit:'1 KG',emoji:'🧂',img:IMG_DIR+'salt-packet.jpg',desc:'Sponsor salt for grocery relief.'},
+    {id:'basic-grocery-kit',cat:'grocery',name:'Basic Grocery Kit',price:250,unit:'Per family',emoji:'🛒',img:IMG_DIR+'basic-grocery-kit.jpg',desc:'Sponsor a basic grocery kit for a family.'}
+  ];
+
+  var cart={};
+  var activeFilter='all';
+
+  /* HELPERS */
+  function rupee(n){return '₹'+Number(n).toLocaleString('en-IN')}
+  function getQty(id){var el=document.getElementById('qty-'+id);return Math.max(1,parseInt(el&&el.value||'1',10))}
+  function cartKeys(){return Object.keys(cart)}
+  function cartTotal(){return cartKeys().reduce(function(s,k){return s+cart[k].qty*cart[k].price},0)}
+  function cartQtyTotal(){return cartKeys().reduce(function(s,k){return s+cart[k].qty},0)}
+
+  /* FALLBACK IMAGE */
+  function fallback(name,cat){
+    var colors={package:['#FF4D8D','#FF6B00'],food:['#FF6B00','#FFD166'],snacks:['#7C3AED','#FF4D8D'],fruits:['#22C55E','#86EFAC'],gifts:['#06B6D4','#67E8F9'],grocery:['#15803D','#4ADE80'],addon:['#EAB308','#FDE047']};
+    var c=colors[cat]||['#FF6B00','#FFD166'];
+    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs><rect width="400" height="280" fill="url(#fg)"/><circle cx="60" cy="60" r="80" fill="rgba(255,255,255,.1)"/><circle cx="340" cy="220" r="100" fill="rgba(255,255,255,.08)"/><text x="50%" y="45%" text-anchor="middle" font-size="60">😊</text><text x="50%" y="68%" text-anchor="middle" font-family="Arial" font-size="18" font-weight="800" fill="rgba(255,255,255,.9)">'+name+'</text></svg>';
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(s);
+  }
+
+  /* RENDER PRODUCTS */
+  function renderProducts(filter){
+    var grid=document.getElementById('bkfProdGrid');
+    grid.innerHTML='';
+    var filtered=filter==='all'?products:products.filter(function(p){return p.cat===filter});
+    filtered.forEach(function(p){
+      var div=document.createElement('div');
+      div.className='pcard pcard-'+p.cat;
+      div.setAttribute('role','listitem');
+      div.innerHTML=
+        '<div class="pcard-img">'+
+          '<img src="'+p.img+'" alt="'+p.name+'" loading="lazy">'+
+          '<span class="pcard-cat">'+p.emoji+' '+p.cat+'</span>'+
+          '<span class="pcard-smile">😊 Smile Sponsor</span>'+
+        '</div>'+
+        '<div class="pcard-body">'+
+          '<div class="pcard-name">'+p.name+'</div>'+
+          '<div class="pcard-desc">'+p.desc+'</div>'+
+          '<div class="pcard-price-row">'+
+            '<div class="pcard-price">'+rupee(p.price)+'</div>'+
+            (p.price>0?'':'<span style="font-size:12px;font-weight:700;color:#10A96E">FREE</span>')+
+          '</div>'+
+          '<div class="pcard-unit">'+p.unit+'</div>'+
+          '<div class="pcard-actions">'+
+            '<div class="qty-row">'+
+              '<span class="qty-label">Qty</span>'+ 
+              '<div class="qty-ctrl">'+
+                '<button type="button" data-minus="'+p.id+'" aria-label="Decrease">−</button>'+ 
+                '<input id="qty-'+p.id+'" type="number" value="1" min="1" max="999" aria-label="Quantity">'+
+                '<button type="button" data-plus="'+p.id+'" aria-label="Increase">+</button>'+ 
+              '</div>'+ 
+            '</div>'+ 
+            '<button class="btn btn-primary btn-sm pcard-add" type="button" data-add="'+p.id+'" aria-label="Add '+p.name+' to Gift Cart"><span class="add-long">🛍️ Add to Cart</span><span class="add-short">🛍️ Add</span></button>'+ 
+          '</div>'+ 
+        '</div>';
+      grid.appendChild(div);
+      var img=div.querySelector('img');
+      img.addEventListener('error',function(){this.onerror=null;this.src=fallback(p.name,p.cat)});
+    });
+  }
+
+  /* RENDER CART */
+  function renderCart(){
+    var keys=cartKeys();
+    var total=cartTotal();
+    var qty=cartQtyTotal();
+    var items=document.getElementById('bkfCartItems');
+
+    if(!keys.length){
+      items.innerHTML='<div class="cart-empty-state"><div class="empty-icon">🛒</div>Your cart is empty.<br>Add items from the store below.</div>';
+    } else {
+      items.innerHTML=keys.map(function(k){
+        var it=cart[k];
+        return '<div class="cart-line">'+
+          '<div>'+
+            '<strong>'+it.name+'</strong>'+
+            '<small>'+it.qty+' × '+rupee(it.price)+' | '+it.unit+'</small>'+
+            '<br><button class="cart-remove" type="button" data-remove="'+k+'">✕ Remove</button>'+
+          '</div>'+
+          '<strong>'+rupee(it.qty*it.price)+'</strong>'+
+        '</div>';
+      }).join('');
+    }
+
+    document.getElementById('bkfCartTotal').textContent=rupee(total);
+    if(document.getElementById('bkfDetailsTotal'))document.getElementById('bkfDetailsTotal').textContent=rupee(total);
+    document.getElementById('bkfStickyTotal').textContent='Gift Cart: '+rupee(total);
+    document.getElementById('bkfFCSummary').textContent=qty+' item'+(qty===1?'':'s')+' • '+rupee(total);
+    document.getElementById('bkfFCCount').textContent=qty;
+
+    var fc=document.getElementById('bkfFloatCart');
+    var sb=document.getElementById('bkfStickyBar');
+    if(keys.length){fc.classList.add('is-visible');sb.style.display='flex'}
+    else{fc.classList.remove('is-visible');sb.style.display='none'}
+  }
+
+  /* TOAST */
+  function toast(msg){
+    var t=document.getElementById('bkfToast');
+    t.textContent='✓ '+msg;t.style.display='block';
+    setTimeout(function(){t.style.display='none'},2000);
+  }
+
+  /* ADD TO CART */
+  function addToCart(id){
+    var p=products.find(function(x){return x.id===id});
+    var qty=getQty(id);
+    if(cart[id]){cart[id].qty+=qty}
+    else{cart[id]={id:p.id,name:p.name,price:p.price,unit:p.unit,qty:qty}}
+    renderCart();
+    toast(p.name+' added! 😊');
+  }
+
+  /* DRAWER */
+  var drawer=document.getElementById('bkfDrawer');
+  var overlay=document.getElementById('bkfOverlay');
+  function openDrawer(panel){
+    drawer.classList.add('open');overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden','false');overlay.setAttribute('aria-hidden','false');
+    panel==='details'?showDetails():showCart();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open');overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');overlay.setAttribute('aria-hidden','true');
+  }
+  function showCart(){
+    document.getElementById('bkfCartPanel').classList.add('active');
+    document.getElementById('bkfDetailsPanel').classList.remove('active');
+    document.getElementById('bkfStepCart').classList.add('active');
+    document.getElementById('bkfStepDetails').classList.remove('active');
+  }
+  function showDetails(){
+    document.getElementById('bkfCartPanel').classList.remove('active');
+    document.getElementById('bkfDetailsPanel').classList.add('active');
+    document.getElementById('bkfStepCart').classList.remove('active');
+    document.getElementById('bkfStepDetails').classList.add('active');
+  }
+
+  /* PROCEED TO DETAILS */
+  function proceedToDetails(){
+    if(!cartKeys().length){alert('Please add at least one item to your Gift Cart.');return}
+    openDrawer('details');
+  }
+
+  /* FINAL PAYMENT */
+  function continueToPayment(){
+    var name=document.getElementById('donorName').value.trim();
+    var phone=document.getElementById('donorPhone').value.trim();
+    var email=document.getElementById('donorEmail').value.trim();
+    if(!cartKeys().length){alert('Please add at least one item.');showCart();return}
+    if(!name||!phone||!email){alert('Please fill Donor Name, Mobile, and Email.');return}
+    var order={
+      donorName:name,donorPhone:phone,donorEmail:email,
+      donorAddress:document.getElementById('donorAddress').value.trim(),
+      need80g:document.getElementById('need80g').value,
+      donorPan:document.getElementById('donorPan').value.trim(),
+      occasionType:document.getElementById('occasionType').value,
+      celebrationDate:document.getElementById('celebrationDate').value,
+      liveCall:document.getElementById('liveCall').value,
+      specialNote:document.getElementById('specialNote').value.trim(),
+      items:cartKeys().map(function(k){return cart[k]}),
+      total:cartTotal()
+    };
+    try{localStorage.setItem('bkfDonationOrder',JSON.stringify(order))}catch(e){}
+    window.location.href=CHECKOUT_URL;
+  }
+
+  /* EVENT DELEGATION */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.dataset.add){addToCart(t.dataset.add);return}
+    if(t.dataset.remove){delete cart[t.dataset.remove];renderCart();renderCart();return}
+    if(t.dataset.plus){var i=document.getElementById('qty-'+t.dataset.plus);i.value=Math.min(999,parseInt(i.value||'1')+1);return}
+    if(t.dataset.minus){var j=document.getElementById('qty-'+t.dataset.minus);j.value=Math.max(1,parseInt(j.value||'1')-1);return}
+  });
+
+  /* TABS */
+  document.getElementById('bkfTabs').addEventListener('click',function(e){
+    if(!e.target.classList.contains('tab'))return;
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    e.target.classList.add('active');e.target.setAttribute('aria-selected','true');
+    activeFilter=e.target.dataset.filter;
+    renderProducts(activeFilter);
+  });
+
+  /* CART BUTTONS */
+  document.getElementById('bkfFloatCart').addEventListener('click',function(){openDrawer('cart')});
+  document.getElementById('bkfFloatCart').addEventListener('keydown',function(e){if(e.key==='Enter')openDrawer('cart')});
+  document.getElementById('bkfHeroCartBtn').addEventListener('click',function(){openDrawer('cart')});
+  document.getElementById('bkfStickyBtn').addEventListener('click',function(){openDrawer('cart')});
+  document.getElementById('bkfDrawerClose').addEventListener('click',closeDrawer);
+  document.getElementById('bkfOverlay').addEventListener('click',closeDrawer);
+  document.getElementById('bkfProceedBtn').addEventListener('click',proceedToDetails);
+  document.getElementById('bkfContinueBtn').addEventListener('click',closeDrawer);
+  document.getElementById('bkfBackBtn').addEventListener('click',showCart);
+  document.getElementById('bkfFinalPayBtn').addEventListener('click',continueToPayment);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
+
+  /* INIT */
+  renderProducts('all');
+  renderCart();
+})();
+</script>
+</div>
+HTMLEOF
+echo "Done"

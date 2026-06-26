@@ -1,0 +1,57 @@
+BHARTE KADAM FOUNDATION - FINAL INTEGRATION SETUP
+
+COMPLETED IN THIS PACKAGE
+- Selected orange/cream/navy homepage theme retained.
+- Common editorial theme applied across the main website pages.
+- Desktop, tablet and mobile overflow/fit improvements added.
+- Volunteer application form added as volunteer-apply.html.
+- Volunteer portal added as volunteer-portal.html.
+- Certificate verification added as certificate-verification.html.
+- Volunteer Login added at the top-right of the website header.
+- Home-page Start Volunteering buttons now open volunteer-apply.html.
+- Google Reviews Trustindex widget added using the supplied embed code.
+- Instagram Trustindex feed added after Google Reviews using the supplied embed code.
+- Crowdfunding front-end connected to Google Sheet ID:
+  1EQ5yUvVn1PJnBTlAG_scQqEGcwjh3BhZu2zf_JWaEhA
+- Campaign progress, supporter counts and recent public donors can update from one Sheet.
+- Technical SEO, sitemap.xml, robots.txt, canonical URLs, Open Graph and structured data added.
+
+GOOGLE SHEET REQUIRED TABS
+1) Campaigns
+Recommended headers:
+Campaign ID | Campaign Name | Category | Goal Amount | Raised Amount | Supporters Count | Short Description | Image URL | Donate Link | Status | Last Updated
+
+2) Donations
+Recommended headers:
+Donation ID | Campaign ID | Display Name | Amount | Payment Status | Public Consent | Date
+
+3) Campaign Updates (optional)
+Campaign ID | Date | Update | Image URL
+
+IMPORTANT PRIVACY RULE
+The supplied spreadsheet must contain only information intended for the public website if it is shared publicly. Do not store phone numbers, emails, addresses, PAN details, complete payment identifiers or other private donor records in a publicly readable Sheet.
+
+HOW LIVE DONORS APPEAR
+- Payment Status must be Captured, Paid, Successful, Success, Completed or Complete.
+- Public Consent must be Yes/True/1/Public/Show/Approved.
+- Display Name may contain the donor's chosen name or Anonymous Supporter.
+- Campaign ID must match the Campaigns tab.
+
+AUTOMATIC PAYMENT TRACKING
+This package reads the public tracking Sheet. A secure existing payment backend must write verified, sanitised donation rows to the Sheet after payment confirmation. Do not place a Razorpay secret in HTML or browser JavaScript. If the existing backend cannot write to Sheets, use a secure webhook/serverless function and validate Razorpay signatures before adding rows.
+
+GOOGLE REVIEWS AND INSTAGRAM
+The supplied Trustindex scripts are already included. They will load live content when the site is online and the Trustindex widgets remain active:
+Google reviews widget: f4e4d5b74856398e111618517fa
+Instagram feed widget: b38bcba74cd2398af6869fd4a3b
+
+GOOGLE INDEXING
+The website is technically ready for indexing, but Google indexing cannot be completed from a local ZIP. After upload:
+1. Verify https://www.bhartekadamfoundation.org in Google Search Console.
+2. Submit https://www.bhartekadamfoundation.org/sitemap.xml.
+3. Inspect the homepage and important pages and click Request Indexing.
+4. Keep robots.txt and sitemap.xml in public_html.
+5. Ensure only one live canonical domain is used (this package uses www).
+
+HOSTINGER UPLOAD
+Upload the CONTENTS of the bkf-website folder directly into public_html. Keep index.html directly inside public_html.
